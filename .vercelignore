@@ -1,9 +1,0 @@
-.env*
-.gitignore
-.antigravityignore
-.agents/
-HANDOFF.md
-README.md
-requirements.txt
-tools/
-.vercel/

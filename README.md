@@ -1,99 +1,65 @@
 # Exam Drill (合)
 
-Web tĩnh gọn nhẹ giúp tự ôn bài và luyện trắc nghiệm nhanh ngay trên trình duyệt.
+Web tĩnh gọn nhẹ giúp tự ôn bài và luyện trắc nghiệm nhanh trên trình duyệt.
 
-## Tính năng chính
+## Tính năng
 
-- Luyện đề theo chủ đề, trộn câu hỏi & đáp án ngẫu nhiên để tránh học tủ vị trí.
-- Hỗ trợ kiểm tra đáp án ngay sau từng câu (kèm giải thích & mẹo nhớ nhanh) hoặc làm hết bài rồi chấm điểm, lọc ôn lại riêng những câu làm sai.
-- Hỗ trợ nhiều dạng câu hỏi: trắc nghiệm 1 hoặc nhiều đáp án, bảng Đúng/Sai, và điền khuyết (dropdown).
-- Có phím tắt bàn phím, chế độ Sáng/Tối và dùng mượt trên cả máy tính lẫn điện thoại.
+- Trộn câu hỏi & đáp án, lọc theo chủ đề hoặc dạng bài.
+- Chấm ngay từng câu (kèm giải thích & mẹo nhớ nhanh) hoặc nộp bài chấm tổng, làm lại riêng câu sai.
+- Hỗ trợ 3 dạng câu: trắc nghiệm (`multiple_choice`), bảng Đúng/Sai (`yes_no_statements`), điền khuyết (`dropdown`).
 
----
+## Tạo bộ đề (`data/<ten-de>.json`)
 
-## Tự tạo bộ đề mới (Cấu trúc JSON)
-
-Tạo một file `.json` trong thư mục `data/` (ví dụ `data/my-exam.json`) theo cấu trúc dưới đây, sau đó thêm tên file vào `data/manifest.json`:
+Tạo file JSON trong `data/` rồi khai báo tên file vào `data/manifest.json`:
 
 ```json
 {
   "metadata": {
-    "title": "[MY-101]: Tên bộ đề luyện tập",
-    "provider": "Tên nhóm / Môn học",
-    "exam_code": "MY-101"
+    "title": "[EX-01]: Tên bộ đề",
+    "provider": "Môn học",
+    "exam_code": "EX-01"
   },
   "questions": [
     {
       "question_number": 1,
-      "topic": "Chương 1",
+      "topic": "Chủ đề 1",
       "question_type": "multiple_choice",
-      "stem": "Nội dung câu hỏi trắc nghiệm (nếu có từ 2 đáp án is_correct: true trở lên sẽ tự chuyển sang chọn nhiều đáp án)?",
-      "images": [],
+      "stem": "Nội dung câu hỏi? (>= 2 đáp án is_correct: true sẽ tự chuyển sang chọn nhiều)",
       "options": [
-        { "label": "A", "text": "Đáp án A", "is_correct": false },
-        { "label": "B", "text": "Đáp án B", "is_correct": true },
-        { "label": "C", "text": "Đáp án C", "is_correct": false },
-        { "label": "D", "text": "Đáp án D", "is_correct": false }
+        { "label": "A", "text": "Đáp án A", "is_correct": true },
+        { "label": "B", "text": "Đáp án B", "is_correct": false }
       ],
-      "tip": "Mẹo nhớ nhanh bằng keyword (tùy chọn)",
-      "explanation": "Giải thích chi tiết đáp án (tùy chọn)",
-      "references": [
-        { "title": "Tài liệu tham khảo", "url": "https://example.com" }
-      ]
+      "tip": "Mẹo nhớ nhanh (tùy chọn)",
+      "explanation": "Giải thích (tùy chọn)"
     },
     {
       "question_number": 2,
-      "topic": "Chương 1",
+      "topic": "Chủ đề 1",
       "question_type": "yes_no_statements",
-      "stem": "Chọn Yes nếu mệnh đề đúng, ngược lại chọn No.",
+      "stem": "Chọn Yes hoặc No cho từng mệnh đề.",
       "statements": [
-        { "statement": "Mệnh đề thứ nhất.", "answer": "Yes" },
-        { "statement": "Mệnh đề thứ hai.", "answer": "No" }
-      ],
-      "tip": "Mẹo nhớ nhanh (tùy chọn)",
-      "explanation": "Giải thích chi tiết (tùy chọn)"
+        { "statement": "Mệnh đề 1", "answer": "Yes" },
+        { "statement": "Mệnh đề 2", "answer": "No" }
+      ]
     },
     {
       "question_number": 3,
-      "topic": "Chương 2",
+      "topic": "Chủ đề 2",
       "question_type": "dropdown",
-      "stem": "Chọn cụm từ đúng để hoàn thành câu sau.",
-      "dropdown_template": "Thủ đô của Việt Nam là [Dropdown 1], nằm ở khu vực [Dropdown 2].",
+      "stem": "Hoàn thành câu sau.",
+      "dropdown_template": "Thủ đô Việt Nam là [Dropdown 1].",
       "dropdowns": [
-        {
-          "slot": 1,
-          "choices": ["Hà Nội", "Đà Nẵng", "TP.HCM"],
-          "answer": "Hà Nội"
-        },
-        {
-          "slot": 2,
-          "choices": ["Đông Nam Á", "Đông Á"],
-          "answer": "Đông Nam Á"
-        }
-      ],
-      "tip": "Mẹo nhớ nhanh (tùy chọn)",
-      "explanation": "Giải thích chi tiết (tùy chọn)"
+        { "slot": 1, "choices": ["Hà Nội", "TP.HCM"], "answer": "Hà Nội" }
+      ]
     }
   ]
 }
 ```
 
-Khai báo file đề vào `data/manifest.json`:
-
-```json
-[
-  "my-exam.json"
-]
-```
-
----
-
-## Chạy ở máy (Local)
-
-Chạy một HTTP server tĩnh bất kỳ tại thư mục gốc dự án:
+## Chạy local
 
 ```bash
 python -m http.server 8000
 ```
 
-Mở trình duyệt tại `http://localhost:8000`.
+Mở `http://localhost:8000`.
