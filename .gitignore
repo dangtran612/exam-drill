@@ -1,0 +1,12 @@
+# Environment & deployment state
+.vercel/
+.env*
+
+# AI / session files
+.agents/
+.antigravityignore
+HANDOFF.md
+
+# Local exam question banks (keep manifest.json)
+data/*.json
+!data/manifest.json
